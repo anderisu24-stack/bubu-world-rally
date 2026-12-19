@@ -1,5 +1,5 @@
 // A cache belongs to this game scope only, even on a shared static domain.
-const root=self.registration.scope, prefix='bw-rally-'+root+'-', active=prefix+'21-ab39b322ca4de9b2'
+const root=self.registration.scope, prefix='bw-rally-'+root+'-', active=prefix+'21-c3f7ac6c2426a74d'
 const entry=new URL('./',root).href
 const extra=['./manifest.webmanifest','./bubu-192.png','./bubu-512.png'].map(k=>new URL(k,root).href)
 const isEntry=async r=>r.ok&&!r.redirected&&r.headers.get('content-type')?.includes('text/html')&&(await r.clone().text()).includes('name="bubu-release" content="2.1-')
