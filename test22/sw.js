@@ -1,8 +1,8 @@
 // A cache belongs to this game scope only, even on a shared static domain.
-const root=self.registration.scope, prefix='bw-rally-'+root+'-', active=prefix+'22-845ef562a984a064'
+const root=self.registration.scope, prefix='bw-rally-'+root+'-', active=prefix+'23-496d98e4da3224a6'
 const entry=new URL('./',root).href
 const extra=['./manifest.webmanifest','./bubu-192.png','./bubu-512.png'].map(k=>new URL(k,root).href)
-const isEntry=async r=>r.ok&&!r.redirected&&r.headers.get('content-type')?.includes('text/html')&&(await r.clone().text()).includes('name="bubu-release" content="2.2-')
+const isEntry=async r=>r.ok&&!r.redirected&&r.headers.get('content-type')?.includes('text/html')&&(await r.clone().text()).includes('name="bubu-release" content="2.3-')
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const r=await fetch(entry,{cache:'reload'})
  if(!await isEntry(r))throw Error('Entry version mismatch')
